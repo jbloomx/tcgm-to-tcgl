@@ -379,10 +379,10 @@ async function convertLog() {
 
   let cardInfo = { P1: {}, P2: {} };
   if (useApi) {
-    statusEl.textContent = "Looking up card types & versions on Pokémon TCG API...";
+    statusEl.textContent = "Looking up card types on Pokémon TCG API...";
     cardInfo = await resolveCardInfo(cleanedLines, openingActives);
     openingActives = detectOpeningActives(cleanedLines, cardInfo);
-    statusEl.textContent = "Converted with API card types & set codes!";
+    statusEl.textContent = "Converted with API card types!";
     setTimeout(function() { statusEl.textContent = ""; }, 2500);
   }
 
@@ -794,3 +794,21 @@ function clearApiCache() {
   statusEl.textContent = "Card cache cleared!";
   setTimeout(function() { statusEl.textContent = ""; }, 2000);
 }
+
+function applySavedTheme() {
+  const saved = localStorage.getItem("tcgm_theme");
+  const btn = document.getElementById("themeToggle");
+  if (saved === "light") {
+    document.body.classList.add("light-mode");
+    if (btn) btn.textContent = "Dark Mode";
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle("light-mode");
+  const btn = document.getElementById("themeToggle");
+  localStorage.setItem("tcgm_theme", isLight ? "light" : "dark");
+  if (btn) btn.textContent = isLight ? "Dark Mode" : "Light Mode";
+}
+
+applySavedTheme();
