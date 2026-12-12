@@ -53,7 +53,7 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    h1 { margin: 0 0 0.4rem 0; color: var(--accent); }
+    h1 { margin: 0 0 0.4rem 0; color: var(--accent); font-size: 1.75rem; }
     p { color: var(--text-muted); margin: 0 0 1.5rem 0; }
     .controls-row {
       display: flex;
@@ -76,6 +76,8 @@
       border-radius: 6px;
       padding: 0.6rem 0.85rem;
       font-size: 0.95rem;
+      width: 100%;
+      box-sizing: border-box;
     }
     .checkbox-field {
       display: flex;
@@ -83,11 +85,13 @@
       gap: 0.5rem;
       padding-bottom: 0.65rem;
       font-size: 0.92rem;
+      cursor: pointer;
     }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .box-label { display: block; margin-bottom: 0.4rem; }
     textarea {
       width: 100%;
-      height: 400px;
+      height: 450px;
       background: var(--bg-surface);
       color: var(--text-code);
       border: 1px solid var(--border);
@@ -97,6 +101,7 @@
       font-size: 0.88rem;
       line-height: 1.45;
       box-sizing: border-box;
+      resize: vertical;
     }
     .actions { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
     button {
@@ -106,7 +111,9 @@
       padding: 0.75rem 1.5rem;
       border-radius: 6px;
       font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
     button:hover { background: var(--btn-primary-hover); }
     button.secondary {
@@ -115,7 +122,23 @@
     }
     button.secondary:hover { background: var(--btn-secondary-hover); }
     .status { color: var(--status-text); font-size: 0.9rem; font-weight: 500; }
-    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      h1 { font-size: 1.35rem; }
+      p { font-size: 0.92rem; margin-bottom: 1rem; }
+      .header-row { align-items: center; }
+      #themeToggle { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+      .controls-row { flex-direction: column; align-items: stretch; gap: 0.85rem; }
+      .field { min-width: 100%; }
+      input[type="text"] { font-size: 16px; }
+      .checkbox-field { padding-bottom: 0.25rem; }
+      .grid { grid-template-columns: 1fr; gap: 1rem; }
+      textarea { height: 280px; font-size: 16px; padding: 0.85rem; }
+      .actions { flex-direction: column; align-items: stretch; gap: 0.65rem; }
+      .actions button { width: 100%; padding: 0.85rem; }
+      .status { text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -145,22 +168,24 @@
 
     <div class="grid">
       <div>
-        <label><strong>TCG Masters Log</strong></label>
+        <label class="box-label" for="inputLog"><strong>TCG Masters Log</strong></label>
         <textarea id="inputLog" placeholder="Paste TCG Masters log here..."></textarea>
       </div>
       <div>
-        <label><strong>Pokémon TCG Live Log</strong></label>
+        <label class="box-label" for="outputLog"><strong>Pokémon TCG Live Log</strong></label>
         <textarea id="outputLog" readonly placeholder="Converted log will appear here..."></textarea>
       </div>
     </div>
 
     <div class="actions">
+      <button class="secondary" onclick="pasteInput()">Paste Log</button>
       <button onclick="convertLog()">Convert Log</button>
       <button class="secondary" onclick="copyOutput()">Copy Output</button>
+      <button class="secondary" onclick="clearLogs()">Clear</button>
       <button class="secondary" onclick="clearApiCache()">Clear Card Cache</button>
       <span id="statusMsg" class="status"></span>
     </div>
-  </div>
+
 
   <script src="converter.js"></script>
 </body>

@@ -812,3 +812,35 @@ function toggleTheme() {
 }
 
 applySavedTheme();
+
+async function pasteInput() {
+  const statusEl = document.getElementById("statusMsg");
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) {
+      statusEl.textContent = "Clipboard is empty.";
+      setTimeout(function() { statusEl.textContent = ""; }, 2000);
+      return;
+    }
+    document.getElementById("inputLog").value = text;
+    await convertLog();
+  } catch (err) {
+    statusEl.textContent = "Clipboard access blocked—tap the box and paste manually.";
+    setTimeout(function() { statusEl.textContent = ""; }, 3000);
+  }
+}
+
+document.getElementById("inputLog").addEventListener("paste", function() {
+  setTimeout(function() {
+    convertLog();
+  }, 50);
+});
+
+
+function clearLogs() {
+  document.getElementById("inputLog").value = "";
+  document.getElementById("outputLog").value = "";
+  const statusEl = document.getElementById("statusMsg");
+  statusEl.textContent = "Cleared!";
+  setTimeout(function() { statusEl.textContent = ""; }, 1500);
+}
